@@ -1,6 +1,6 @@
 cask "congminal" do
-  version "0.2.7"
-  sha256 "7e7c1eacab817eff8bb54fb565c546058c2dd32a6d39753f537684abdd1abc3d"
+  version "0.3.0"
+  sha256 "279f3c2231c4a1aa894683387d94a406c98a410f70a820982dfd5358bf37c0d5"
 
   url "https://github.com/YoisakiKnd/congminal/releases/download/v#{version}/congminal-#{version}-macos-universal.zip"
   name "congminal"
