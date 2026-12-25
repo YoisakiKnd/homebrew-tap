@@ -1,6 +1,6 @@
 # Yoisaki Homebrew tap
 
-This tap distributes prebuilt releases of [Teleaf](https://github.com/YoisakiKnd/teleaf), [NakuruMusic](https://github.com/YoisakiKnd/NakuruMusic), [NotionQuill](https://github.com/YoisakiKnd/NotionQuill), and [congminal](https://github.com/YoisakiKnd/congminal).
+This tap distributes prebuilt releases of [Teleaf](https://github.com/YoisakiKnd/teleaf), [NakuruMusic](https://github.com/YoisakiKnd/NakuruMusic), [NotionQuill](https://github.com/YoisakiKnd/NotionQuill), [congminal](https://github.com/YoisakiKnd/congminal), and [DMMGameBrowser](https://github.com/YoisakiKnd/DMMGameBrowser).
 
 ## Teleaf · macOS / Linux
 
@@ -54,3 +54,14 @@ congminal --version
 The universal app supports Apple Silicon and Intel on macOS 11+. The cask installs `congminal.app` and a `congminal` command, and retains the SFTP authentication helper inside the app. It installs the verified upstream release directly, without a Rust toolchain or extra runtime packages. SSH uses your system client; SFTP requires OpenSSH 8.7+ with askpass support. The app is ad-hoc signed but not notarized; if macOS blocks the first launch, allow it in System Settings → Privacy & Security.
 
 `brew upgrade --cask congminal` applies published cask updates. The **Sync congminal release** workflow checks the latest stable GitHub Release hourly and can also be run manually; no personal access token is required. It updates only the cask `version` and `sha256`, after the release's `.zip.sha256` file and the GitHub asset digest agree. Prereleases, older versions and a changed checksum for an already published version are rejected and leave the previous cask intact. After an update it starts the **Test congminal cask** workflow, which installs the cask on Apple Silicon and Intel, verifies both binaries, the CLI link, bundle version and licenses, and tests uninstall. First launch of this non-notarized app requires macOS approval; CI does not bypass Gatekeeper.
+
+## DMMGameBrowser · macOS
+
+[DMMGameBrowser](https://github.com/YoisakiKnd/DMMGameBrowser) is a low-memory, multi-tab desktop browser for DMM & FANZA web games powered by C++20 and CEF 158 (with H.264/AAC codecs, Arc-style single sidebar, universal game-only stripping, built-in split proxy, and E2E encrypted cookie sync).
+
+```sh
+brew tap YoisakiKnd/tap
+brew install --cask --no-quarantine YoisakiKnd/tap/dmmgamebrowser
+```
+
+Installs native `DMMGameBrowser.app` into `/Applications` and exposes the `dmmgamebrowser` CLI command. User data is stored in `~/Library/Application Support/DMMGameBrowser` so `brew upgrade --cask dmmgamebrowser` preserves all games, cookies, and IndexedDB caches.
