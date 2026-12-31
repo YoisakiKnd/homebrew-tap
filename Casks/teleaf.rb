@@ -2,9 +2,9 @@
 # License: MIT (bundled third-party runtimes retain their own licenses under LICENSES/)
 cask "teleaf" do
   arch arm: "aarch64", intel: "x86_64"
-  version "0.5.0"
-  sha256 arm:   "af8f76bab4514d2ac7761101bc90714077626f187ba9ddffb4ab32e74d9f4f5c",
-         intel: "00fa85e0082a5ab28ba3e56e96cac88bcfcef7074a7890e3c56eb32e66f7a429"
+  version "0.5.1"
+  sha256 arm:   "f230b0b202d2df190a28415403f8a73b95a725cc4a2c1832069e53550a23cff6",
+         intel: "3036fb88403e2b2048e35aa5b17842042d139a709ef6a00add5668ed8ce69a43"
 
   url "https://github.com/YoisakiKnd/teleaf/releases/download/v#{version}/teleaf-#{version}-macos-#{arch}.tar.gz"
   name "Teleaf"
@@ -16,7 +16,7 @@ cask "teleaf" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :sequoia"
+  depends_on macos: :sequoia
 
   app "Teleaf.app"
   binary "#{appdir}/Teleaf.app/Contents/MacOS/teleaf", target: "teleaf"

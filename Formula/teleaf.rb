@@ -3,26 +3,26 @@ class Teleaf < Formula
   desc "Lightweight native Telegram desktop client"
   homepage "https://github.com/YoisakiKnd/teleaf"
   license "MIT"
-  version "0.5.0"
+  version "0.5.1"
   on_macos do
     depends_on macos: :sequoia
     on_arm do
-      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.0/teleaf-0.5.0-macos-aarch64.tar.gz"
-      sha256 "af8f76bab4514d2ac7761101bc90714077626f187ba9ddffb4ab32e74d9f4f5c"
+      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.1/teleaf-0.5.1-macos-aarch64.tar.gz"
+      sha256 "f230b0b202d2df190a28415403f8a73b95a725cc4a2c1832069e53550a23cff6"
     end
     on_intel do
-      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.0/teleaf-0.5.0-macos-x86_64.tar.gz"
-      sha256 "00fa85e0082a5ab28ba3e56e96cac88bcfcef7074a7890e3c56eb32e66f7a429"
+      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.1/teleaf-0.5.1-macos-x86_64.tar.gz"
+      sha256 "3036fb88403e2b2048e35aa5b17842042d139a709ef6a00add5668ed8ce69a43"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.0/teleaf-0.5.0-linux-aarch64.tar.gz"
-      sha256 "2bda5405d12c0884378c9d42265b3860f3e54becaf5e5155b299ff01cb575a8b"
+      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.1/teleaf-0.5.1-linux-aarch64.tar.gz"
+      sha256 "b0d436ba8281cdce39ff779e57d7fe337c76d58c5663160631944de0c47332dd"
     end
     on_intel do
-      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.0/teleaf-0.5.0-linux-x86_64.tar.gz"
-      sha256 "1d0bac44a9143f724186bddc3c03c419899c4396e1f0d578ac9f5c1b0803c1e0"
+      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.1/teleaf-0.5.1-linux-x86_64.tar.gz"
+      sha256 "81ef0cde33d985b3f4bf3dcb6ee4966d88c8fdf3ecf0e1f72359ea91474a1047"
     end
   end
 

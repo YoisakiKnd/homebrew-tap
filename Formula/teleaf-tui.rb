@@ -3,26 +3,26 @@ class TeleafTui < Formula
   desc "Lightweight Telegram terminal client with inline media and mouse controls"
   homepage "https://github.com/YoisakiKnd/teleaf"
   license "MIT"
-  version "0.5.0"
+  version "0.5.1"
   on_macos do
     depends_on macos: :sequoia
     on_arm do
-      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.0/teleaf-tui-0.5.0-macos-aarch64.tar.gz"
-      sha256 "28d0a43343c23308329ca1a9f5189ca8ed0032237ceea732f21b8fd034b5d2b7"
+      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.1/teleaf-tui-0.5.1-macos-aarch64.tar.gz"
+      sha256 "4de92e7e2cb3d5ab6295c8e7886293c45ada767d7ce392b8308d7e1fcea292c6"
     end
     on_intel do
-      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.0/teleaf-tui-0.5.0-macos-x86_64.tar.gz"
-      sha256 "081caa25d205121e28e31b2e45aebc9d69f58548f4f9724f42d9d7f064d273aa"
+      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.1/teleaf-tui-0.5.1-macos-x86_64.tar.gz"
+      sha256 "0a929b7811ba8e88b371650387791412f6498a28ce22f1efad5194ce0e16d3c9"
     end
   end
   on_linux do
     on_arm do
-      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.0/teleaf-tui-0.5.0-linux-aarch64.tar.gz"
-      sha256 "ec9922795bb214ece130085e04aabc1f63ccb30fee417032ec5235a5ccf64d92"
+      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.1/teleaf-tui-0.5.1-linux-aarch64.tar.gz"
+      sha256 "31a84e5c354312f00057770a3bdcdd2f7f4e7bddbd3cefd1cef18ae69e016db0"
     end
     on_intel do
-      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.0/teleaf-tui-0.5.0-linux-x86_64.tar.gz"
-      sha256 "60bb155a4eec537f985c65e226bc639ab690207346cfcaf3462df7fa3a9f3b98"
+      url "https://github.com/YoisakiKnd/teleaf/releases/download/v0.5.1/teleaf-tui-0.5.1-linux-x86_64.tar.gz"
+      sha256 "57a39b26e6ce5995060104c2014e524be7f23548ee153f087530e9f31d7232fb"
     end
   end
 
