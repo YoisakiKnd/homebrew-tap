@@ -27,19 +27,19 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check sync validation
         run: python3 scripts/test-sync-teleaf.py
-      - name: Verify the latest stable release and update the formula
+      - name: Verify the latest stable release and update formulae and cask
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 scripts/sync-teleaf.py
-      - name: Commit and test updated formula
+      - name: Commit and test updated formulae and cask
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add Formula/teleaf.rb
+          git add Formula/teleaf.rb Formula/teleaf-tui.rb Casks/teleaf.rb
           if ! git diff --cached --quiet; then
-            git commit -m 'Update Teleaf Homebrew formula'
+            git commit -m 'Update Teleaf and Teleaf TUI Homebrew formulae and cask'
             git push origin HEAD
             gh workflow run test-teleaf.yml --ref main
           fi

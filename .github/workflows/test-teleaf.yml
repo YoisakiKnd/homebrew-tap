@@ -1,9 +1,11 @@
-name: Test Teleaf formula
+name: Test Teleaf packages
 
 on:
   push:
     paths:
       - Formula/teleaf.rb
+      - Formula/teleaf-tui.rb
+      - Casks/teleaf.rb
       - .github/workflows/test-teleaf.yml
   workflow_dispatch:
 
@@ -17,18 +19,37 @@ jobs:
       matrix:
         os: [macos-15, macos-15-intel, ubuntu-24.04, ubuntu-24.04-arm]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       HOMEBREW_NO_AUTO_UPDATE: '1'
       HOMEBREW_NO_ANALYTICS: '1'
     steps:
+      - name: System GTK 4 runtime for Linux native desktop binary
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libgtk-4-1
       - name: Set up Homebrew and check out this tap commit
         uses: Homebrew/actions/setup-homebrew@1f8e202ffddf94def7f42f6fa3a482e821489f9c
         with:
           stable: true
-      - name: Install and test the published package
+      - name: Install and test teleaf (native desktop formula) and teleaf-tui (terminal formula)
         run: |
-          brew info --json=v2 YoisakiKnd/tap/teleaf
-          brew install YoisakiKnd/tap/teleaf
+          brew info --json=v2 --formula YoisakiKnd/tap/teleaf YoisakiKnd/tap/teleaf-tui
+          brew install --formula YoisakiKnd/tap/teleaf
           brew test YoisakiKnd/tap/teleaf
           test -x "$(brew --prefix)/bin/teleaf"
+          brew uninstall --formula YoisakiKnd/tap/teleaf
+
+          brew install --formula YoisakiKnd/tap/teleaf-tui
+          brew test YoisakiKnd/tap/teleaf-tui
+          test -x "$(brew --prefix)/bin/teleaf-tui"
+          brew uninstall --formula YoisakiKnd/tap/teleaf-tui
+      - name: Install and verify teleaf macOS Cask
+        if: runner.os == 'macOS'
+        run: |
+          brew info --json=v2 --cask YoisakiKnd/tap/teleaf
+          brew install --cask YoisakiKnd/tap/teleaf
+          test -d "/Applications/Teleaf.app"
+          test -x "$(brew --prefix)/bin/teleaf"
+          "$(brew --prefix)/bin/teleaf" --version
+          "$(brew --prefix)/bin/teleaf" --check
+          brew uninstall --cask YoisakiKnd/tap/teleaf
